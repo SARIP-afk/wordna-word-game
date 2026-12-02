@@ -12,7 +12,7 @@ You are not solving one word, you are hunting a moving one. A green letter can t
 
 ## Rules
 
-- Guess a 5-letter English word (725-word dictionary, 41 hand-checked mutation chains).
+- Guess a 5-letter English word (675-word dictionary, 21 hand-checked mutation chains).
 - Green = right letter, right spot. Yellow = in the word, wrong spot. Grey = not in the word. Colours are judged against the target as it was when you guessed.
 - After each guess (unless you won or ran out), the target walks one step along its chain — exactly one letter changes.
 - Win by guessing the live word within 6 guesses. Score: (7 − guesses used) × 150, +100 if you never used ANTIDOTE. Daily mode shares one chain a day; Random deals a new chain every game. Wins and streaks are kept in localStorage.
