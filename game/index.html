@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDNA — the word that mutates</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="helix" viewBox="0 0 60 44" aria-hidden="true">
+        <path d="M6 4 C 26 12, 34 12, 54 4 M6 14 C 26 22, 34 22, 54 14 M6 24 C 26 32, 34 32, 54 24 M6 34 C 26 42, 34 42, 54 34" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="14" y1="7" x2="14" y2="11" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="30" y1="13" x2="30" y2="19" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="46" y1="7" x2="46" y2="11" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="14" y1="27" x2="14" y2="31" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="30" y1="33" x2="30" y2="39" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="46" y1="27" x2="46" y2="31" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>WORDNA</h1>
+        <p class="tagline">THE WORD THAT MUTATES</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span id="gen-badge" class="gen-badge" title="The word is on generation 1 of its chain">GEN 1</span>
+      <span id="mode-label" class="mode-label">RANDOM WORD</span>
+    </div>
+  </header>
+
+  <div id="chain-strip" class="chain-strip" aria-label="How the word has evolved"></div>
+
+  <div id="banner" class="banner calm" role="status">Guess the 5-letter word — but beware: it mutates after every guess.</div>
+
+  <main id="board" class="board" aria-label="Guessing board"></main>
+
+  <div class="powers">
+    <button id="power-peek" class="power" type="button">PEEK (1)</button>
+    <button id="power-antidote" class="power" type="button">ANTIDOTE (1)</button>
+    <span id="power-hint" class="power-hint">PEEK shows where the word will mutate next. ANTIDOTE reveals one letter.</span>
+  </div>
+
+  <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <footer class="foot">
+    <button id="btn-how" class="link-btn" type="button">How to play</button>
+    <span class="foot-note">Keyboard or mouse &middot; No install &middot; No network &middot; 725 words, 41 mutation chains</span>
+  </footer>
+</div>
+
+<div id="start-overlay" class="overlay">
+  <section class="panel" aria-label="How to play">
+    <h2>Catch the word before it mutates away.</h2>
+    <p class="panel-sub">WORDNA is a 5-letter guessing game with a living target. The word you chase changes while you chase it.</p>
+    <ol class="rules">
+      <li><b>Guess</b> a 5-letter word. <span class="sw green">Green</span> = right letter, right spot. <span class="sw yellow">Yellow</span> = in the word, wrong spot. <span class="sw grey">Grey</span> = not in the word.</li>
+      <li><b>Then it mutates.</b> After every guess, the hidden word changes ONE letter and becomes a new valid word — <i>PLANT &rarr; PLANK &rarr; FLANK</i>. Your old guesses keep the colours they earned.</li>
+      <li><b>Catch the live word</b> within 6 guesses. The strip above the board shows the word&rsquo;s evolution — the live one is still ?????</li>
+    </ol>
+    <div class="twist"><b>The twist:</b> you are not solving one word, you are hunting a moving one. A green letter can turn grey next round — the word you just cornered may slip away.</div>
+    <p class="controls"><b>Controls:</b> type with your keyboard, <b>Enter</b> to submit, <b>Backspace</b> to delete — or tap the on-screen keyboard. <b>PEEK</b> (once per game) shows which position mutates next. <b>ANTIDOTE</b> (once per game) reveals one letter.</p>
+    <div class="start-btns">
+      <button id="btn-daily" class="big-btn" type="button">DAILY WORD</button>
+      <button id="btn-random" class="big-btn alt" type="button">RANDOM WORD</button>
+    </div>
+    <p id="start-best" class="start-best"></p>
+  </section>
+</div>
+
+<div id="end-overlay" class="overlay hidden">
+  <section class="panel" aria-label="Round over">
+    <h2 id="end-title">WORD CAUGHT!</h2>
+    <p id="end-sub" class="panel-sub"></p>
+    <p id="end-score" class="end-score"></p>
+    <p class="end-chain-label">The word&rsquo;s whole evolution:</p>
+    <p id="end-chain" class="end-chain"></p>
+    <p id="end-stats" class="end-stats"></p>
+    <div class="start-btns">
+      <button id="btn-again" class="big-btn" type="button">PLAY AGAIN</button>
+    </div>
+  </section>
+</div>
+
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
